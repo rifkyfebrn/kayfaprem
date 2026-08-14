@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Authenticator, hapus data duplikat, email sementara, kalkulator refund, dan hitung sisa hari."
+    />
+    <title>Tools Gratis · Kayfa App Premium</title>
+    <link rel="icon" href="../public/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../global.css" />
+    <script src="./tools.js" defer></script>
+  </head>
+  <body>
+    <main class="tools-shell">
+      <div class="tools-container">
+        <nav class="tools-topbar" aria-label="Navigasi utama">
+          <a class="brand-link" href="../index.html">
+            <span class="mini-mark"><img src="../public/logo.png" alt="" /></span>
+            Kayfa App Premium
+          </a>
+          <a class="back-link" href="../index.html">← Kembali</a>
+        </nav>
+
+        <header class="tools-hero">
+          <p class="tools-kicker">TOOLBOX GRATIS</p>
+          <h1>Alat kecil, <span>bantu banyak.</span></h1>
+          <p class="tools-subtitle">
+            Tools praktis untuk pekerjaan harian. Ringan, cepat, dan nyaman
+            dipakai dari HP maupun laptop.
+          </p>
+        </header>
+
+        <div class="tool-grid" role="tablist" aria-label="Pilih tools">
+          <button
+            class="tool-tab active"
+            data-tool-tab="auth"
+            aria-selected="true"
+            role="tab"
+            type="button"
+          >
+            <span class="tool-tab-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+            <strong>Authenticator</strong>
+          </button>
+          <button
+            class="tool-tab"
+            data-tool-tab="duplicate"
+            aria-selected="false"
+            role="tab"
+            type="button"
+          >
+            <span class="tool-tab-icon" aria-hidden="true"><i class="fa-solid fa-filter-circle-xmark"></i></span>
+            <strong>Hapus Duplikat</strong>
+          </button>
+          <button
+            class="tool-tab"
+            data-tool-tab="email"
+            aria-selected="false"
+            role="tab"
+            type="button"
+          >
+            <span class="tool-tab-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+            <strong>Email Sementara</strong>
+          </button>
+          <button
+            class="tool-tab"
+            data-tool-tab="downloader"
+            aria-selected="false"
+            role="tab"
+            type="button"
+          >
+            <span class="tool-tab-icon" aria-hidden="true"><i class="fa-solid fa-download"></i></span>
+            <strong>Downloader</strong>
+          </button>
+          <button
+            class="tool-tab"
+            data-tool-tab="refund"
+            aria-selected="false"
+            role="tab"
+            type="button"
+          >
+            <span class="tool-tab-icon" aria-hidden="true"><i class="fa-solid fa-calculator"></i></span>
+            <strong>Kalkulator Refund</strong>
+          </button>
+          <button
+            class="tool-tab"
+            data-tool-tab="days"
+            aria-selected="false"
+            role="tab"
+            type="button"
+          >
+            <span class="tool-tab-icon" aria-hidden="true"><i class="fa-solid fa-calendar-days"></i></span>
+            <strong>Hitung Sisa Hari</strong>
+          </button>
+        </div>
+
+        <section class="tool-workspace">
+          <div class="tool-panel" data-tool-panel="auth">
+            <div class="workspace-head">
+              <div>
+                <h2>Authenticator</h2>
+                <p>Buat kode OTP 6 digit langsung di perangkatmu.</p>
+              </div>
+              <span class="privacy-pill">Diproses di perangkat</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="totp-secret">Secret key / otpauth URL</label>
+                <input
+                  class="text-input"
+                  id="totp-secret"
+                  placeholder="JBSWY3DPEHPK3PXP"
+                  spellcheck="false"
+                  type="password"
+                />
+                <p class="field-note">
+                  Mendukung secret Base32 atau URL otpauth. Data tidak dikirim ke
+                  server.
+                </p>
+                <p class="error-message" id="totp-error" hidden></p>
+              </div>
+
+              <div class="result-card">
+                <p class="result-label">Kode aktif</p>
+                <p class="result-value" id="totp-code">—— —— ——</p>
+                <p class="result-detail">
+                  Kode diperbarui dalam <span id="totp-seconds">30</span> detik.
+                </p>
+                <div class="totp-progress" aria-hidden="true">
+                  <span id="totp-progress" style="width: 100%"></span>
+                </div>
+                <button
+                  class="secondary-button button-spacer"
+                  id="copy-totp"
+                  disabled
+                  type="button"
+                >
+                  Salin kode
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-panel" data-tool-panel="duplicate" hidden>
+            <div class="workspace-head">
+              <div>
+                <h2>Hapus Data Duplikat</h2>
+                <p>Rapikan daftar dan sisakan satu data unik per baris.</p>
+              </div>
+              <span class="privacy-pill">Diproses di perangkat</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="duplicate-input">Data awal</label>
+                <textarea
+                  class="text-area"
+                  id="duplicate-input"
+                  placeholder="satu@email.com&#10;dua@email.com&#10;satu@email.com"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="duplicate-output">Hasil unik</label>
+                <textarea
+                  class="text-area"
+                  id="duplicate-output"
+                  placeholder="Hasil akan muncul di sini"
+                  readonly
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="field-row button-spacer">
+              <button class="primary-button accent" id="remove-duplicate" type="button">
+                Hapus duplikat
+              </button>
+              <button class="secondary-button" id="copy-duplicate" disabled type="button">
+                Salin hasil
+              </button>
+              <label class="check-label">
+                <input id="case-sensitive" type="checkbox" />
+                Bedakan huruf besar/kecil
+              </label>
+              <label class="check-label">
+                <input id="remove-empty" type="checkbox" checked />
+                Hapus baris kosong
+              </label>
+            </div>
+
+            <div class="stats-row">
+              <div class="mini-stat">
+                <span>Total baris</span>
+                <strong id="total-lines">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Data unik</span>
+                <strong id="unique-lines">0</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Duplikat dihapus</span>
+                <strong id="removed-lines">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-panel" data-tool-panel="email" hidden>
+            <div class="workspace-head">
+              <div>
+                <h2>Email Sementara</h2>
+                <p>Buat inbox sekali pakai dan cek email yang masuk.</p>
+              </div>
+            </div>
+
+            <div id="email-empty-state">
+              <div class="maintenance-card">
+                <span class="maintenance-icon" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                <div>
+                  <strong>Email Sementara Sedang Maintenance</strong>
+                  <p>Layanan ini sedang diperbarui. Silakan gunakan tools lainnya terlebih dahulu.</p>
+                </div>
+              </div>
+              <button class="primary-button accent button-spacer" id="create-email" disabled type="button">
+                Sedang maintenance
+              </button>
+            </div>
+
+            <div id="email-active-state" hidden>
+              <div class="email-address">
+                <code id="email-address"></code>
+                <div class="field-row">
+                  <button class="secondary-button" id="copy-email" type="button">
+                    Salin
+                  </button>
+                  <button class="primary-button" id="refresh-inbox" type="button">
+                    Cek inbox
+                  </button>
+                  <button class="secondary-button" id="change-email" type="button">
+                    Ganti email
+                  </button>
+                </div>
+              </div>
+
+              <div class="inbox">
+                <div class="inbox-head">
+                  <strong>Inbox</strong>
+                  <span class="field-note"><span id="message-count">0</span> pesan</span>
+                </div>
+                <div class="inbox-list" id="inbox-list">
+                  <p class="empty-inbox">
+                    Belum ada email. Klik “Cek inbox” setelah menggunakannya.
+                  </p>
+                </div>
+              </div>
+
+              <article class="message-detail" id="message-detail" hidden>
+                <h3 id="message-subject"></h3>
+                <p id="message-from"></p>
+                <pre id="message-body"></pre>
+              </article>
+            </div>
+
+            <p class="error-message" id="email-error" hidden></p>
+            <p class="attribution">
+              Layanan inbox disediakan oleh
+              <a href="https://mail.tm" rel="noreferrer" target="_blank">mail.tm</a>.
+              Jangan gunakan untuk data sensitif.
+            </p>
+          </div>
+
+          <div class="tool-panel" data-tool-panel="downloader" hidden>
+            <div class="workspace-head">
+              <div>
+                <h2>Downloader Konten</h2>
+                <p>Tempel link konten video untuk membukanya langsung di download.</p>
+              </div>
+              <span class="privacy-pill">Tanpa login</span>
+            </div>
+
+            <div class="downloader-layout">
+              <div class="field">
+                <label for="downloader-url">Link konten publik</label>
+                <input
+                  class="text-input"
+                  id="downloader-url"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  type="url"
+                />
+                <p class="field-note">
+                  Gunakan hanya untuk konten milikmu atau yang kamu punya izin untuk simpan.
+                </p>
+                <button class="primary-button accent" id="open-cobalt" type="button">
+                  Download  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+                <p class="error-message" id="downloader-error" hidden></p>
+              </div>
+
+              <aside class="downloader-note">
+                <span class="tool-tab-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+                <h3>Konten publik saja</h3>
+                <p>
+                  Tool ini tidak mendukung konten yang perlu login, berbayar, atau dilindungi DRM.
+                  Cobalt akan menangani link yang memang didukung oleh layanan mereka.
+                </p>
+                <a href="https://cobalt.tools/about/terms" rel="noreferrer" target="_blank">
+                  Baca ketentuan  ↗
+                </a>
+              </aside>
+            </div>
+          </div>
+
+          <div class="tool-panel" data-tool-panel="refund" hidden>
+            <div class="workspace-head">
+              <div>
+                <h2>Kalkulator Refund</h2>
+                <p>Hitung estimasi refund berdasarkan sisa hari paket.</p>
+              </div>
+              <span class="privacy-pill">Diproses di perangkat</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="refund-price">Harga awal (Rp)</label>
+                  <input class="text-input" id="refund-price" min="0" type="number" value="100000" />
+                </div>
+                <div class="field">
+                  <label for="refund-duration">Durasi total</label>
+                  <input class="text-input" id="refund-duration" min="1" type="number" value="30" />
+                </div>
+                <div class="field">
+                  <label for="refund-remaining">Sisa hari</label>
+                  <input class="text-input" id="refund-remaining" min="0" type="number" value="20" />
+                </div>
+                <div class="field full">
+                  <label for="refund-fee">Service fee <span id="refund-fee-value">1.0×</span></label>
+                  <input class="fee-slider" id="refund-fee" min="0.1" max="1" step="0.1" type="range" value="1" />
+                </div>
+              </div>
+
+              <div class="result-card">
+                <p class="result-label">Estimasi refund</p>
+                <p class="result-value currency" id="refund-result">Rp0</p>
+                <p class="result-detail" id="refund-detail"></p>
+                <div class="stats-row">
+                  <div class="mini-stat dark-text">
+                    <span>Nilai per hari</span>
+                    <strong id="refund-per-day">Rp0</strong>
+                  </div>
+                  <div class="mini-stat dark-text">
+                    <span>Refund sebelum fee</span>
+                    <strong id="refund-gross">Rp0</strong>
+                  </div>
+                  <div class="mini-stat dark-text">
+                    <span>Service fee</span>
+                    <strong id="refund-percent">0%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-panel" data-tool-panel="days" hidden>
+            <div class="workspace-head">
+              <div>
+                <h2>Hitung Sisa Hari</h2>
+                <p>Masukkan durasi paket dan tanggal kendala untuk menghitung sisa masa aktif.</p>
+              </div>
+              <span class="privacy-pill">Diproses di perangkat</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="start-date">Tanggal mulai</label>
+                  <input class="text-input" id="start-date" type="date" />
+                </div>
+                <div class="field full">
+                  <label for="days-duration">Total durasi (hari)</label>
+                  <input class="text-input" id="days-duration" min="1" placeholder="Contoh: 30" type="number" />
+                </div>
+                <div class="field full">
+                  <label for="issue-date">Tanggal kendala/error</label>
+                  <input class="text-input" id="issue-date" type="date" />
+                </div>
+                <button class="primary-button accent" id="calculate-days" type="button">
+                  Hitung sisa hari
+                </button>
+                <p class="error-message" id="days-error" hidden></p>
+              </div>
+
+              <div class="result-card light">
+                <p class="result-label" id="days-label">Hasil</p>
+                <p class="result-value currency" id="days-result">— hari</p>
+                <p class="result-detail" id="days-detail">Masukkan data di sebelah kiri untuk melihat sisa masa aktif.</p>
+                <div class="date-summary">
+                  <span>Tanggal habis</span>
+                  <strong id="days-end">—</strong>
+                </div>
+                <div class="date-progress" aria-label="Sisa masa aktif">
+                  <span id="days-progress" style="width: 0%"></span>
+                </div>
+                <p class="field-note" id="days-remaining-percent">—</p>
+                <div class="stats-row">
+                  <div class="mini-stat">
+                    <span>Tanggal mulai</span>
+                    <strong id="days-used">-</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <span>Tanggal kendala</span>
+                    <strong id="days-total">-</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <span>Total durasi</span>
+                    <strong id="days-percent">-</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="tools-footer">
+          Hasil kalkulator adalah estimasi. Periksa kembali sebelum digunakan untuk
+          transaksi.
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
